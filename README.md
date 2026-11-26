@@ -24,7 +24,7 @@ before you rely on a tier. The three example companies are fictional.
 python -m icp_scoring_sheet score examples/accounts.csv --out scored.csv
 # Example Co A          92  A
 # Example Co B          44  C
-# Example Co C          ... 
+# Example Co C          28  C
 ```
 
 Columns: `company, domain, employees, industry_fit, tech_match, region_match, trigger_event`. Python 3.8+, standard library only for scoring.
