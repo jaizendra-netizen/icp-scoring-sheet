@@ -1,0 +1,4 @@
+company,domain,employees,industry_fit,tech_match,region_match,trigger_event
+Example Co A,example-a.test,120,5,4,Yes,Yes
+Example Co B,example-b.test,30,3,2,Yes,No
+Example Co C,example-c.test,2500,2,1,No,No
