@@ -3,6 +3,8 @@ name = "icp-scoring-sheet"
 version = "0.1.0"
 description = "A spreadsheet template with live formulas that scores accounts against your ideal customer profile, plus a Python scorer that gives the same numbers"
 license = { text = "MIT" }
+readme = "README.md"
+authors = [{ name = "Jainendra Ojha" }]
 requires-python = ">=3.8"
 dependencies = []
 
@@ -11,3 +13,7 @@ xlsx = ["openpyxl>=3.1"]
 
 [project.scripts]
 icp-scoring-sheet = "icp_scoring_sheet.__main__:main"
+
+[project.urls]
+Homepage = "https://www.onegtmlab.dev/free-resources"
+Source = "https://github.com/jaizendra-netizen/icp-scoring-sheet"
