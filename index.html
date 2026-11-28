@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>icp-scoring-sheet | OneGTMLab</title>
+<meta name="description" content="ICP account-scoring spreadsheet template with live formulas (weights, size bands, A/B/C tiers) plus a Python scorer that matches it.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">icp-scoring-sheet</h1>
+<p dir="auto">A spreadsheet template that scores accounts against your <strong>ideal customer profile</strong>, with every score a live formula you can read and change,<br>
+plus a small Python scorer that produces the same numbers from a CSV. Open <code class="notranslate">icp-scoring-template.xlsx</code> in Excel, Google Sheets or LibreOffice (scores calculate when the file is opened).</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Sheet</th>
+<th>What is in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">Criteria</code></td>
+<td>five editable weights, the Tier A and Tier B thresholds, and the employee-size bands (employees from, points)</td>
+</tr>
+<tr>
+<td><code class="notranslate">Accounts</code></td>
+<td>type company, domain, employees, industry fit (0-5), tech match (0-5), region match (Yes/No) and trigger event (Yes/No); size points, region points, trigger points, <strong>Score (0-100)</strong> and <strong>Tier</strong> fill in by formula for 200 rows</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">The score is the weighted average of the five criteria, each worth up to 5 points:</p>
+<pre class="notranslate"><code class="notranslate">score = round( 100 * (industry*w1 + tech*w2 + size_points*w3 + region*w4 + trigger*w5) / (5 * (w1+...+w5)) )
+tier  = A if score &gt;= Tier A threshold, B if score &gt;= Tier B threshold, otherwise C
+</code></pre>
+<p dir="auto">The weights, thresholds and size bands in the file are <strong>placeholders</strong> (weights 3, 2, 2, 1, 2; tiers at 75 and 50): replace them with your own<br>
+before you rely on a tier. The three example companies are fictional.</p>
+<h2 dir="auto">Score a CSV without a spreadsheet</h2>
+<pre lang="bash" class="notranslate"><code class="notranslate">python -m icp_scoring_sheet score examples/accounts.csv --out scored.csv
+# Example Co A          92  A
+# Example Co B          44  C
+# Example Co C          28  C
+</code></pre>
+<p dir="auto">Columns: <code class="notranslate">company, domain, employees, industry_fit, tech_match, region_match, trigger_event</code>. Python 3.8+, standard library only for scoring.</p>
+<h2 dir="auto">Rebuild or customise the template</h2>
+<pre lang="bash" class="notranslate"><code class="notranslate">pip install openpyxl
+python -m icp_scoring_sheet build my-template.xlsx          # with the three example rows
+python -m icp_scoring_sheet build my-template.xlsx --empty
+</code></pre>
+<p dir="auto">Edit <code class="notranslate">CRITERIA</code>, <code class="notranslate">SIZE_BANDS</code>, <code class="notranslate">TIER_A</code> and <code class="notranslate">TIER_B</code> in <code class="notranslate">icp_scoring_sheet/__init__.py</code> to change the defaults.</p>
+<h2 dir="auto">Tests</h2>
+<pre lang="bash" class="notranslate"><code class="notranslate">python -m unittest discover -s tests -v
+</code></pre>
+<p dir="auto">The spreadsheet test recalculates the workbook's formulas with the <code class="notranslate">formulas</code> package (<code class="notranslate">pip install openpyxl formulas</code>) and checks that every example row equals the Python scorer; without those packages that one test is skipped.</p>
+<h2 dir="auto">Background</h2>
+<p dir="auto"><a href="https://www.onegtmlab.dev/glossary/ideal-customer-profile">Ideal customer profile</a>,<br>
+<a href="https://www.onegtmlab.dev/glossary/lead-scoring">lead scoring</a>,<br>
+<a href="https://www.onegtmlab.dev/glossary/firmographics">firmographics</a> and<br>
+<a href="https://www.onegtmlab.dev/glossary/lead-qualification">lead qualification</a> are defined in the OneGTMLab glossary.<br>
+More free GTM material, such as the signal-based outbound playbook, is on the <a href="https://www.onegtmlab.dev/free-resources">free resources page</a>.</p>
+<h2 dir="auto">Licence</h2>
+<p dir="auto">MIT. Made by <a href="https://www.onegtmlab.dev">OneGTMLab</a>, GTM engineering for B2B teams.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/icp-scoring-sheet">github.com/jaizendra-netizen/icp-scoring-sheet</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>

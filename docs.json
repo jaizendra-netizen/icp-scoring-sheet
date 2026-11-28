@@ -1,0 +1,10 @@
+{
+  "name": "icp-scoring-sheet",
+  "description": "ICP account-scoring spreadsheet template with live formulas (weights, size bands, A/B/C tiers) plus a Python scorer that matches it.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
